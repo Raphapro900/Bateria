@@ -5,7 +5,7 @@
   <title>Indicador de batería</title>
   <style>
     body {
-      font-family: sans-serif;
+      font-family: Arial, sans-serif;
       text-align: center;
       margin-top: 50px;
     }
@@ -23,6 +23,11 @@
       margin: 0 auto;
       position: relative;
       background: #eee;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 5px;
+      box-sizing: border-box;
     }
 
     .battery::after {
@@ -37,7 +42,7 @@
     }
 
     .bar {
-      width: 80%;
+      width: 90%;
       height: 20%;
       margin: 5% auto;
       border-radius: 4px;
@@ -45,10 +50,10 @@
       transition: opacity 0.3s;
     }
 
-    .red { background: red; }
-    .orange { background: orange; }
-    .yellow { background: yellow; }
     .green { background: green; }
+    .yellow { background: yellow; }
+    .orange { background: orange; }
+    .red { background: red; }
 
     .active { opacity: 1; }
 
@@ -65,10 +70,10 @@
 <body>
   <div id="battery-level">Detectando batería...</div>
   <div class="battery">
-    <div id="bar1" class="bar red"></div>
-    <div id="bar2" class="bar orange"></div>
-    <div id="bar3" class="bar yellow"></div>
     <div id="bar4" class="bar green"></div>
+    <div id="bar3" class="bar yellow"></div>
+    <div id="bar2" class="bar orange"></div>
+    <div id="bar1" class="bar red"></div>
   </div>
 
   <script>
