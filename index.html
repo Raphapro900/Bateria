@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Indicador de batería</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    #battery-level {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+
+    .battery {
+      width: 100px;
+      height: 200px;
+      border: 4px solid #333;
+      border-radius: 8px;
+      margin: 0 auto;
+      position: relative;
+      background: #eee;
+    }
+
+    .battery::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 30px;
+      width: 40px;
+      height: 10px;
+      background: #333;
+      border-radius: 4px;
+    }
+
+    .bar {
+      width: 80%;
+      height: 20%;
+      margin: 5% auto;
+      border-radius: 4px;
+      opacity: 0.2;
+      transition: opacity 0.3s;
+    }
+
+    .red { background: red; }
+    .orange { background: orange; }
+    .yellow { background: yellow; }
+    .green { background: green; }
+
+    .active { opacity: 1; }
+
+    .blink {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+  <div id="battery-level">Detectando batería...</div>
+  <div class="battery">
+    <div id="bar1" class="bar red"></div>
+    <div id="bar2" class="bar orange"></div>
+    <div id="bar3" class="bar yellow"></div>
+    <div id="bar4" class="bar green"></div>
+  </div>
+
+  <script>
+    async function updateBatteryDisplay() {
+      if (!navigator.getBattery) {
+        document.getElementById('battery-level').textContent = 'Tu navegador no soporta Battery API.';
+        return;
+      }
+
+      const battery = await navigator.getBattery();
+      const level = Math.round(battery.level * 100);
+      document.getElementById('battery-level').textContent = `Nivel de batería: ${level}%`;
+
+      const bars = [
+        { id: 'bar1', threshold: 1, class: 'red' },
+        { id: 'bar2', threshold: 15, class: 'orange' },
+        { id: 'bar3', threshold: 20, class: 'yellow' },
+        { id: 'bar4', threshold: 60, class: 'green' }
+      ];
+
+      bars.forEach(bar => {
+        const el = document.getElementById(bar.id);
+        el.classList.remove('active', 'blink');
+        if (level >= bar.threshold) {
+          el.classList.add('active');
+          if (bar.id === 'bar1' && level === 1) {
+            el.classList.add('blink');
+          }
+        }
+      });
+    }
+
+    updateBatteryDisplay();
+  </script>
+</body>
+</html>
